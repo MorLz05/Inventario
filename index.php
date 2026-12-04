@@ -90,6 +90,12 @@ $estado = $_GET['estado'] ?? '';
                 </div>
             <?php endif; ?>
 
+            <?php if ($estado === 'eliminado'): ?>
+                <div class="mensaje correcto">
+                    Producto eliminado correctamente.
+                </div>
+            <?php endif; ?>
+
             <form action="guardar.php" method="POST">
                 <div class="campo">
                     <label for="nombre">
@@ -169,13 +175,14 @@ $estado = $_GET['estado'] ?? '';
                             <th>Cantidad</th>
                             <th>Estado</th>
                             <th>Fecha</th>
+                            <th>Acciones</th>
                         </tr>
                     </thead>
 
                     <tbody>
                         <?php if (count($productos) === 0): ?>
                             <tr>
-                                <td colspan="5" class="sin-registros">
+                                <td colspan="6" class="sin-registros">
                                     <?php if ($busqueda !== ''): ?>
                                         No se encontraron productos con ese nombre.
                                     <?php else: ?>
@@ -186,6 +193,7 @@ $estado = $_GET['estado'] ?? '';
                         <?php endif; ?>
 
                         <?php foreach ($productos as $producto): ?>
+
                             <tr>
                                 <td>
                                     <?php echo $producto['id']; ?>
@@ -220,6 +228,14 @@ $estado = $_GET['estado'] ?? '';
                                 <td>
                                     <?php echo $producto['fecharegistro']; ?>
                                 </td>
+
+                                <td>
+                                    <a href="eliminar.php?id=<?php echo $producto['id']; ?>"
+                                        class="btn-eliminar"
+                                        onclick="return confirm('¿Estás seguro de que deseas eliminar este producto?');">
+                                        Eliminar
+                                    </a>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
@@ -244,6 +260,20 @@ $estado = $_GET['estado'] ?? '';
                 draggable: true
             });
 
+            if (window.history.replaceState) {
+                window.history.replaceState(null, null, window.location.pathname);
+            }
+        </script>
+    <?php endif; ?>
+
+    <?php if ($estado === 'eliminado'): ?>
+        <script>
+            Swal.fire({
+                title: "¡Eliminado!",
+                text: "El producto ha sido borrado correctamente.",
+                icon: "success",
+                timer: 3000
+            });
             if (window.history.replaceState) {
                 window.history.replaceState(null, null, window.location.pathname);
             }

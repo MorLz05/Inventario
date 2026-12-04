@@ -243,3 +243,16 @@ footer {
 .buscador-limpiar:hover {
     text-decoration: underline;
 }
+
+.btn-eliminar {
+    background-color: #e74c3c;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+.btn-eliminar:hover {
+    background-color: #c0392b;
+}
