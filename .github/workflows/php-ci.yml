@@ -87,8 +87,11 @@ jobs:
       - name: Preparar archivos para publicar
         run: |
           mkdir -p publicar
-          cp index.php guardar.php publicar/
+          cp index.php guardar.php eliminar.php publicar/
           cp -r src publicar/
+          cp -r css publicar/
+          cp -r js publicar/
+          cp -r config publicar/
 
       - name: Subir archivos a InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
