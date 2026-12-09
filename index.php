@@ -8,6 +8,7 @@ $sql = 'SELECT
             id,
             nombre,
             cantidad,
+            precio, 
             fecharegistro
         FROM productos';
 
@@ -96,6 +97,12 @@ $estado = $_GET['estado'] ?? '';
                 </div>
             <?php endif; ?>
 
+            <?php if ($estado === 'precio_invalido'): ?>
+                <div class="mensaje error">
+                    El precio debe ser un número mayor o igual a 0.
+                </div>
+            <?php endif; ?>
+
             <form action="guardar.php" method="POST">
                 <div class="campo">
                     <label for="nombre">
@@ -123,6 +130,21 @@ $estado = $_GET['estado'] ?? '';
                         name="cantidad"
                         placeholder="Ejemplo: 10"
                         min="1"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="precio">
+                        Precio unitario
+                    </label>
+
+                    <input
+                        type="number"
+                        id="precio"
+                        name="precio"
+                        placeholder="Ejemplo: 15.50"
+                        step="0.01"
+                        min="0"
                         required>
                 </div>
 
@@ -173,6 +195,7 @@ $estado = $_GET['estado'] ?? '';
                             <th>ID</th>
                             <th>Producto</th>
                             <th>Cantidad</th>
+                            <th>Precio</th>
                             <th>Estado</th>
                             <th>Fecha</th>
                             <th>Acciones</th>
@@ -182,7 +205,7 @@ $estado = $_GET['estado'] ?? '';
                     <tbody>
                         <?php if (count($productos) === 0): ?>
                             <tr>
-                                <td colspan="6" class="sin-registros">
+                                <td colspan="7" class="sin-registros">
                                     <?php if ($busqueda !== ''): ?>
                                         No se encontraron productos con ese nombre.
                                     <?php else: ?>
@@ -211,6 +234,10 @@ $estado = $_GET['estado'] ?? '';
 
                                 <td>
                                     <?php echo $producto['cantidad']; ?>
+                                </td>
+
+                                <td>
+                                    $ <?php echo number_format((float)$producto['precio'], 2); ?>
                                 </td>
 
                                 <td>
