@@ -3,3 +3,8 @@
 2026-12-05T18:18:07+00:00 | solicitud=97992b62e59e049f | etapa=inicio_insercion | transcurrido_ms=77.64
 2026-12-05T18:18:07+00:00 | solicitud=97992b62e59e049f | INFO | Producto registrado correctamente
 2026-12-05T18:18:07+00:00 | solicitud=97992b62e59e049f | etapa=envio_redireccion | transcurrido_ms=101.66
+2026-12-09T00:15:54+00:00 | solicitud=968fb466f5737901 | etapa=recepcion | transcurrido_ms=4.52
+2026-12-09T00:15:54+00:00 | solicitud=968fb466f5737901 | etapa=validacion_correcta | transcurrido_ms=15.57
+2026-12-09T00:15:54+00:00 | solicitud=968fb466f5737901 | etapa=inicio_insercion | transcurrido_ms=16.33
+2026-12-09T00:15:54+00:00 | solicitud=968fb466f5737901 | INFO | Producto registrado correctamente
+2026-12-09T00:15:54+00:00 | solicitud=968fb466f5737901 | etapa=envio_redireccion | transcurrido_ms=27.4
